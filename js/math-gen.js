@@ -77,7 +77,7 @@
     return '<svg class="clock" viewBox="0 0 100 100" width="' + s + '" height="' + s + '">' +
       '<circle cx="50" cy="50" r="46" fill="#fff" stroke="#2B2A33" stroke-width="4"/>' + ticks +
       '<line x1="50" y1="50" x2="' + (50 + 24 * Math.sin(hA)).toFixed(1) + '" y2="' + (50 - 24 * Math.cos(hA)).toFixed(1) + '" stroke="#2B2A33" stroke-width="5" stroke-linecap="round"/>' +
-      '<line x1="50" y1="50" x2="' + (50 + 36 * Math.sin(mA)).toFixed(1) + '" y2="' + (50 - 36 * Math.cos(mA)).toFixed(1) + '" stroke="#FF8A3D" stroke-width="3.5" stroke-linecap="round"/>' +
+      '<line x1="50" y1="50" x2="' + (50 + 36 * Math.sin(mA)).toFixed(1) + '" y2="' + (50 - 36 * Math.cos(mA)).toFixed(1) + '" stroke="#C08A4E" stroke-width="3.5" stroke-linecap="round"/>' +
       '<circle cx="50" cy="50" r="3.5" fill="#2B2A33"/></svg>';
   }
 

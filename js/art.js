@@ -3,13 +3,13 @@
   'use strict';
   const XY = window.XY;
   const PAL = [
-    ['#FF8A3D', '#FFD9B8'], ['#4D9DE0', '#C7E4FF'], ['#9B6BFF', '#E0D0FF'],
-    ['#2FBF71', '#C6F2DB'], ['#FF5A8A', '#FFD3E1'], ['#FFB020', '#FFEDBF']
+    ['#C08A4E', '#C9DDF3'], ['#4D9DE0', '#C7E4FF'], ['#9B6BFF', '#E0D0FF'],
+    ['#2FBF71', '#C6F2DB'], ['#5B8DEF', '#D7E3F8'], ['#C9A227', '#E8E2C8']
   ];
   const NAMES = ['糊涂怪', '计算怪', '马虎怪', '拖延怪', '粗心怪', '迷糊怪', '捣蛋怪', '作业怪'];
   const PETC = {
-    cat: ['#FFB03B', '#FFE9C9'], dragon: ['#35C28B', '#CFF6E6'],
-    robot: ['#6C8CFF', '#DCE5FF'], rabbit: ['#FF8FB1', '#FFE3EC']
+    cat: ['#C9A87A', '#EFE3D0'], dragon: ['#35C28B', '#CFF6E6'],
+    robot: ['#6C8CFF', '#DCE5FF'], rabbit: ['#8FA8CC', '#DDE9F8']
   };
 
   function eyes(n, mood) {
@@ -37,7 +37,7 @@
       : '<circle cx="76" cy="' + ey + '" r="10" fill="#2B2A33"/><circle cx="124" cy="' + ey + '" r="10" fill="#2B2A33"/>' +
         '<circle cx="79" cy="' + (ey - 3) + '" r="3.5" fill="#fff"/><circle cx="127" cy="' + (ey - 3) + '" r="3.5" fill="#fff"/>';
     return e +
-      '<path d="M94 ' + ny + ' h12 l-6 8 Z" fill="#FF6B81"/>' +
+      '<path d="M94 ' + ny + ' h12 l-6 8 Z" fill="#E0757E"/>' +
       '<path d="M88 ' + (ny + 12) + ' Q100 ' + (ny + 22) + ' 112 ' + (ny + 12) + '" stroke="#2B2A33" stroke-width="3.5" fill="none" stroke-linecap="round"/>';
   }
 
@@ -52,11 +52,11 @@
       return '<ellipse cx="74" cy="42" rx="14" ry="34" fill="' + C[0] + '"/><ellipse cx="126" cy="42" rx="14" ry="34" fill="' + C[0] + '"/>' +
         '<ellipse cx="74" cy="44" rx="7" ry="24" fill="' + C[1] + '"/><ellipse cx="126" cy="44" rx="7" ry="24" fill="' + C[1] + '"/>' +
         '<ellipse cx="100" cy="116" rx="62" ry="54" fill="' + C[0] + '"/>' +
-        '<circle cx="62" cy="128" r="10" fill="#FFB3C7" opacity=".7"/><circle cx="138" cy="128" r="10" fill="#FFB3C7" opacity=".7"/>' +
+        '<circle cx="62" cy="128" r="10" fill="#BFD2EE" opacity=".7"/><circle cx="138" cy="128" r="10" fill="#BFD2EE" opacity=".7"/>' +
         petFace(104, 118, mood);
     },
     dragon: function (C, mood) {
-      return '<path d="M60 56 L48 20 L78 44 Z" fill="#FFC53D"/><path d="M140 56 L152 20 L122 44 Z" fill="#FFC53D"/>' +
+      return '<path d="M60 56 L48 20 L78 44 Z" fill="#C9A227"/><path d="M140 56 L152 20 L122 44 Z" fill="#C9A227"/>' +
         '<path d="M100 40 l-8 -20 l8 8 l8 -8 Z" fill="' + C[0] + '"/>' +
         '<ellipse cx="100" cy="112" rx="64" ry="56" fill="' + C[0] + '"/>' +
         '<ellipse cx="100" cy="138" rx="40" ry="26" fill="' + C[1] + '"/>' +
@@ -64,7 +64,7 @@
         petFace(96, 118, mood);
     },
     robot: function (C, mood) {
-      return '<path d="M100 44 v-22" stroke="' + C[0] + '" stroke-width="6" stroke-linecap="round"/><circle cx="100" cy="18" r="9" fill="#FFC53D"/>' +
+      return '<path d="M100 44 v-22" stroke="' + C[0] + '" stroke-width="6" stroke-linecap="round"/><circle cx="100" cy="18" r="9" fill="#C9A227"/>' +
         '<rect x="38" y="46" width="124" height="112" rx="28" fill="' + C[0] + '"/>' +
         '<rect x="52" y="60" width="96" height="58" rx="18" fill="#fff"/>' +
         (mood === 'happy'
@@ -81,7 +81,7 @@
       const n = [1, 2, 2, 3][Math.abs(seed) % 4];
       const horns = Math.abs(seed) % 2 === 0
         ? '<path d="M62 36 l10 -26 l14 22 Z M138 36 l-10 -26 l-14 22 Z" fill="' + c[0] + '"/>'
-        : '<path d="M100 24 v-18" stroke="' + c[0] + '" stroke-width="6" stroke-linecap="round"/><circle cx="100" cy="8" r="8" fill="#FFC53D"/>';
+        : '<path d="M100 24 v-18" stroke="' + c[0] + '" stroke-width="6" stroke-linecap="round"/><circle cx="100" cy="8" r="8" fill="#C9A227"/>';
       const s = size || 150;
       return '<svg viewBox="0 0 200 200" width="' + s + '" height="' + s + '" aria-hidden="true">' +
         '<ellipse cx="100" cy="188" rx="62" ry="9" fill="rgba(0,0,0,.12)"/>' + horns +
@@ -94,8 +94,8 @@
       const C = PETC[type] || PETC.cat;
       const body = (BODIES[type] || BODIES.cat)(C, mood || 'idle');
       let extra = '';
-      if (level >= 3) extra += '<path d="M44 152 Q100 178 156 152 l0 15 Q100 194 44 167 Z" fill="#FF5A8A"/>';
-      if (level >= 5) extra += '<path d="M70 46 l9 -24 l21 16 l21 -16 l9 24 Z" fill="#FFC53D" stroke="#E0A100" stroke-width="2.5" stroke-linejoin="round"/>';
+      if (level >= 3) extra += '<path d="M44 152 Q100 178 156 152 l0 15 Q100 194 44 167 Z" fill="#5B8DEF"/>';
+      if (level >= 5) extra += '<path d="M70 46 l9 -24 l21 16 l21 -16 l9 24 Z" fill="#C9A227" stroke="#A17C14" stroke-width="2.5" stroke-linejoin="round"/>';
       if (level >= 8) extra += '<text x="148" y="52" font-size="28">✨</text>';
       const s = size || 120;
       return '<svg viewBox="0 0 200 200" width="' + s + '" height="' + s + '" aria-hidden="true">' +

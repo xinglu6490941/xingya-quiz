@@ -9,7 +9,7 @@ const SRC = process.argv[2] || '_raw';
 const OUT = process.argv[3] || path.join(__dirname, '..', 'data');
 
 const SUBJECTS = [
-  { key: 'math', code: 'm', file: 'math', name: '数学', icon: '🔢', color: '#FF8A3D' },
+  { key: 'math', code: 'm', file: 'math', name: '数学', icon: '🔢', color: '#C08A4E' },
   { key: 'chinese', code: 'c', file: 'chinese', name: '语文', icon: '📖', color: '#4D9DE0' },
   { key: 'english', code: 'e', file: 'english', name: '英语', icon: '🔤', color: '#9B6BFF' },
   { key: 'science', code: 's', file: 'science', name: '科学', icon: '🔬', color: '#2FBF71' },

@@ -83,7 +83,7 @@
     confetti: function () {
       const layer = document.getElementById('fx');
       if (!layer) return;
-      const colors = ['#FF8A3D', '#4D9DE0', '#2FBF71', '#FFC53D', '#9B6BFF', '#FF5A8A'];
+      const colors = ['#C08A4E', '#4D9DE0', '#2FBF71', '#C9A227', '#9B6BFF', '#5B8DEF'];
       let html = '';
       for (let i = 0; i < 36; i++) {
         html += '<i style="left:' + Math.round(Math.random() * 100) + '%;background:' + colors[i % colors.length] +
