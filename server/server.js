@@ -195,8 +195,17 @@ function clientIp(req) {
 function originAllowed(req) {
   const origin = req.headers.origin;
   if (!origin) return true;              // 同源请求没有 Origin 头
-  if (ALLOWED_ORIGINS.length) return ALLOWED_ORIGINS.indexOf(origin) >= 0;
-  try { const u = new URL(origin); return u.host === req.headers.host; } catch (e) { return false; }
+  if (ALLOWED_ORIGINS.length && ALLOWED_ORIGINS.indexOf(origin) >= 0) return true;
+  let u;
+  try { u = new URL(origin); } catch (e) { return false; }
+  /* 反向代理（GitHub Codespaces、沙箱等）会改写 Host：同时比对 X-Forwarded-Host */
+  const hosts = [req.headers.host, req.headers['x-forwarded-host']]
+    .filter(Boolean)
+    .map(function (h) { return String(h).split(',')[0].trim(); });
+  if (hosts.indexOf(u.host) >= 0) return true;
+  /* Codespaces 端口转发域名：<codespace>-<port>.app.github.dev */
+  if (/\.app\.github\.dev$/.test(u.hostname)) return true;
+  return false;
 }
 
 function currentUser(req) {
