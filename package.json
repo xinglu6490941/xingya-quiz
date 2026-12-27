@@ -1,0 +1,12 @@
+{
+  "name": "xinglu",
+  "version": "1.0.0",
+  "private": true,
+  "description": "星路 · 小学到高中刷题乐园",
+  "scripts": {
+    "start": "node server/server.js"
+  },
+  "engines": {
+    "node": ">=22.5"
+  }
+}
