@@ -164,26 +164,24 @@
     if (busy) return;
     const phone = (document.getElementById('au-phone').value || '').trim();
     const pwd = document.getElementById('au-pwd').value || '';
+    let grade = '', prov = '', edi = '';
     if (!/^1[3-9]\d{9}$/.test(phone)) { msg('请填写 11 位手机号', true); return; }
     if (tab === 'register') {
       if (pwd.length < 8 || !/[A-Za-z]/.test(pwd) || !/\d/.test(pwd)) { msg('密码至少 8 位，且同时包含字母和数字', true); return; }
-      const grade = document.getElementById('au-grade').value;
-      const prov = document.getElementById('au-prov').value;
-      const edi = document.getElementById('au-edi').value;
+      /* 先读值再改按钮：router.refresh() 会重渲染并清空表单，不能再从 DOM 取值 */
+      grade = document.getElementById('au-grade').value;
+      prov = document.getElementById('au-prov').value;
+      edi = document.getElementById('au-edi').value;
       if (!grade) { msg('请选择孩子的年级', true); return; }
       if (!prov) { msg('请选择省份', true); return; }
       if (!edi) { msg('请选择教育版本', true); return; }
     } else if (!pwd) { msg('请输入密码', true); return; }
 
     busy = true;
-    XY.router.refresh();
+    const btn = document.querySelector('[data-act="auth-submit"]');
+    if (btn) { btn.disabled = true; btn.textContent = '请稍候…'; }
     const body = tab === 'register'
-      ? {
-          phone: phone, password: pwd,
-          grade: +document.getElementById('au-grade').value,
-          province: document.getElementById('au-prov').value,
-          edition: document.getElementById('au-edi').value
-        }
+      ? { phone: phone, password: pwd, grade: +grade, province: prov, edition: edi }
       : { phone: phone, password: pwd };
     const path = tab === 'register' ? '/api/auth/register' : '/api/auth/login';
 
@@ -197,10 +195,10 @@
       })
       .catch(function (e) {
         busy = false;
+        /* 恢复按钮文字与可用状态，否则会一直卡在「请稍候…」 */
+        if (btn) { btn.disabled = false; btn.textContent = tab === 'register' ? '注册' : '登录'; }
         if (XY.router.cur && XY.router.cur.name === 'auth') {
           msg(e.message, true);
-          const b = document.querySelector('[data-act="auth-submit"]');
-          if (b) b.disabled = false;
         } else {
           XY.router.go('auth', {}, true);
         }
