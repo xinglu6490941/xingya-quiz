@@ -1,0 +1,8 @@
+node_modules/
+*.log
+.DS_Store
+
+# 本地数据库与测试库，绝不能提交（含用户数据）
+server/*.db
+server/*.db-shm
+server/*.db-wal
