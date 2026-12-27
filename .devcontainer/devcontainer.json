@@ -1,0 +1,13 @@
+{
+  "name": "星路刷题乐园",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:1-22-bookworm",
+  "forwardPorts": [3000],
+  "portsAttributes": {
+    "3000": {
+      "label": "星路服务",
+      "protocol": "http",
+      "onAutoForward": "notify"
+    }
+  },
+  "postStartCommand": "nohup env HOST=0.0.0.0 ALLOWED_ORIGINS=https://${CODESPACE_NAME}-3000.app.github.dev npm start > /tmp/xingya.log 2>&1 &"
+}
