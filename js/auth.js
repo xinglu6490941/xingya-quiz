@@ -12,6 +12,8 @@
     timer: null,
     pushing: false,
     push: function () {
+      /* 静态托管（GitHub Pages）没有云端接口，存档只写 localStorage */
+      if (XY.STATIC) return;
       if (!XY.auth || !XY.auth.user) return;
       clearTimeout(XY.sync.timer);
       XY.sync.timer = setTimeout(function () {
@@ -77,6 +79,7 @@
         XY.store.state.profile.gradeSet = true;
         XY.store.save();
       }
+      if (XY.STATIC) return Promise.resolve();
       return XY.api.get('/api/save').then(function (r) {
         XY.auth.rev = r.rev || 0;
         if (r.data) {
@@ -91,6 +94,7 @@
       });
     },
     leave: function () {
+      if (XY.STATIC) { XY.toast('进度保存在此浏览器，无需退出登录'); return Promise.resolve(); }
       return XY.api.post('/api/auth/logout').catch(function () {}).then(function () {
         XY.auth.user = null;
         XY.auth.rev = 0;
@@ -204,6 +208,11 @@
   };
 
   A.logout = function () {
+    if (XY.STATIC) {
+      XY.ui.modal('<h3>本地存档</h3><p>本页由 GitHub Pages 静态托管，进度保存在此浏览器。换设备可在家长中心「导出存档码」后导入。</p>' +
+        '<button class="btn block ghost" data-act="modal-close">知道了</button>');
+      return;
+    }
     XY.ui.modal('<h3>退出登录？</h3><p>进度已同步到云端，换设备登录后可以继续。</p>' +
       '<button class="btn block danger" data-act="logout-yes">退出</button>' +
       '<button class="btn block ghost" data-act="modal-close">取消</button>');

@@ -284,6 +284,13 @@
   };
   A['pf-edition-save'] = function () {
     const v = document.getElementById('pf-edition').value;
+    /* 静态托管下版本只影响本机展示，直接改本地登录态即可 */
+    if (XY.STATIC) {
+      XY.auth.user.edition = v;
+      XY.toast('已保存（本地）');
+      XY.router.refresh();
+      return;
+    }
     XY.api.put('/api/auth/profile', { edition: v })
       .then(function (r) { XY.auth.user = r.user; XY.toast('已保存'); XY.router.refresh(); })
       .catch(function (e) { XY.toast(e.message); });
